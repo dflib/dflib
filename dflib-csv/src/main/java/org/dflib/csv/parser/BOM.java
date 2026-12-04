@@ -30,7 +30,14 @@ class BOM {
     public static Reader reader(ByteSource src, Charset forceEncoding) throws IOException {
         InputStream in = src.stream();
 
-        BOM bom = BOM.check(in);
+        BOM bom;
+        try {
+            bom = BOM.check(in);
+        } catch (IOException e) {
+            try (in) {
+                throw e;
+            }
+        }
 
         // If we found a BOM, BOM bytes are discarded, and we can continue with the original stream.
         // If we didn't, we need to push them back to the stream.
