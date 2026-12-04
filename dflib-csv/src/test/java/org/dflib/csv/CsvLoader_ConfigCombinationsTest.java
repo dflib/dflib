@@ -2,6 +2,7 @@ package org.dflib.csv;
 
 import org.dflib.DataFrame;
 import org.dflib.RowPredicate;
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.format.CsvFormat;
 import org.dflib.junit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
@@ -99,7 +100,7 @@ class CsvLoader_ConfigCombinationsTest {
     @Test
     void intCol_offset_named() {
         String csv = "A,B\n1,2\n3,4\n5,6";
-        assertThrows(IllegalStateException.class, () -> new CsvLoader()
+        assertThrows(CsvParseException.class, () -> new CsvLoader()
                 .intCol("A")
                 .intCol("B")
                 .offset(1)
@@ -143,7 +144,7 @@ class CsvLoader_ConfigCombinationsTest {
     void intCol_emptyNull_noDefault() {
         String csv = "A,B\n1,\n,4";
 
-        IllegalStateException e = assertThrows(IllegalStateException.class, () -> new CsvLoader()
+        CsvParseException e = assertThrows(CsvParseException.class, () -> new CsvLoader()
                 .emptyStringIsNull()
                 .intCol("A")
                 .load(new StringReader(csv)));

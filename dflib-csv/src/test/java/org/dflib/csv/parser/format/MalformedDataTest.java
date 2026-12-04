@@ -1,5 +1,6 @@
 package org.dflib.csv.parser.format;
 
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.CsvParser;
 import org.dflib.csv.parser.test.DfParserAsserts;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,7 @@ class MalformedDataTest {
                 1,"alpha
                 """;
 
-        assertThrows(IllegalStateException.class, () -> new CsvParser().parse(new StringReader(csv)));
+        assertThrows(CsvParseException.class, () -> new CsvParser().parse(new StringReader(csv)));
     }
 
     @Test
@@ -29,7 +30,7 @@ class MalformedDataTest {
                 2,beta
                 """;
 
-        assertThrows(IllegalStateException.class, () -> new CsvParser().parse(new StringReader(csv)));
+        assertThrows(CsvParseException.class, () -> new CsvParser().parse(new StringReader(csv)));
     }
 
     @Test
@@ -39,7 +40,7 @@ class MalformedDataTest {
                 1,"alpha"x
                 """;
 
-        assertThrows(IllegalStateException.class, () -> new CsvParser().parse(new StringReader(csv)));
+        assertThrows(CsvParseException.class, () -> new CsvParser().parse(new StringReader(csv)));
     }
 
     @Test
@@ -227,7 +228,7 @@ class MalformedDataTest {
     }
 
     private static void assertMalformed(String csv) {
-        assertThrows(IllegalStateException.class, () -> new CsvParser().parse(new StringReader(csv)));
+        assertThrows(CsvParseException.class, () -> new CsvParser().parse(new StringReader(csv)));
     }
 
     private static void assertMalformed(CsvFormat format, String csv) {
@@ -236,6 +237,6 @@ class MalformedDataTest {
     }
 
     private static void assertMalformed(CsvParserConfig format, String csv) {
-        assertThrows(IllegalStateException.class, () -> new CsvParser(format).parse(new StringReader(csv)));
+        assertThrows(CsvParseException.class, () -> new CsvParser(format).parse(new StringReader(csv)));
     }
 }

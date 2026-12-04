@@ -5,10 +5,15 @@ import org.dflib.ByteSource;
 import org.dflib.ByteSources;
 import org.dflib.DataFrame;
 import org.dflib.ValueMapper;
+import org.dflib.csv.exceptions.CsvReadException;
 import org.dflib.junit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.io.Reader;
 import java.io.StringReader;
 import java.math.BigDecimal;
 import java.math.BigInteger;
@@ -19,7 +24,9 @@ import java.time.format.DateTimeFormatter;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CsvLoaderTest extends BaseCsvTest {
 
@@ -27,12 +34,41 @@ public class CsvLoaderTest extends BaseCsvTest {
     public void notFound() {
         File file = new File("no-such-file.csv");
 
-        try {
-            new CsvLoader().load(file);
-            fail("Expected exception was not thrown");
-        } catch (RuntimeException e) {
-            assertEquals("Error reading file: no-such-file.csv", e.getMessage());
-        }
+        CsvReadException e = assertThrows(CsvReadException.class, () -> new CsvLoader().load(file));
+        assertEquals("Error reading file: no-such-file.csv", e.getMessage());
+        assertInstanceOf(FileNotFoundException.class, e.getCause());
+    }
+
+    @Test
+    public void readerFailsDuringScan() {
+        IOException cause = new IOException("read failed");
+        Reader reader = new Reader() {
+            @Override
+            public int read(char[] buffer, int offset, int length) throws IOException {
+                throw cause;
+            }
+
+            @Override
+            public void close() {
+            }
+        };
+
+        CsvReadException e = assertThrows(CsvReadException.class, () -> Csv.load(reader));
+        assertSame(cause, e.getCause());
+    }
+
+    @Test
+    public void sourceStreamFailsOnClose() {
+        IOException cause = new IOException("close failed");
+        ByteSource source = () -> new ByteArrayInputStream("id\n1\n".getBytes(StandardCharsets.UTF_8)) {
+            @Override
+            public void close() throws IOException {
+                throw cause;
+            }
+        };
+
+        CsvReadException e = assertThrows(CsvReadException.class, () -> Csv.load(source));
+        assertSame(cause, e.getCause());
     }
 
     @Test
