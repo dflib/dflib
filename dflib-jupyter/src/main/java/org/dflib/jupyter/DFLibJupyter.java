@@ -2,6 +2,7 @@ package org.dflib.jupyter;
 
 import org.dflib.DataFrame;
 import org.dflib.DataFrameInfo;
+import org.dflib.GroupBy;
 import org.dflib.Series;
 import org.dflib.SeriesInfo;
 import org.dflib.echarts.EChartHtml;
@@ -13,6 +14,7 @@ import org.dflib.jjava.jupyter.kernel.display.mime.MIMEType;
 import org.dflib.jupyter.render.DataFrameInfoRenderer;
 import org.dflib.jupyter.render.DataFrameRenderer;
 import org.dflib.jupyter.render.EChartRenderer;
+import org.dflib.jupyter.render.GroupByRenderer;
 import org.dflib.jupyter.render.MutableTabularPrinter;
 import org.dflib.jupyter.render.SeriesInfoRenderer;
 import org.dflib.jupyter.render.SeriesRenderer;
@@ -123,6 +125,7 @@ public class DFLibJupyter implements Extension {
         RenderFunction<Series> seriesRenderer = new SeriesRenderer(printer);
         RenderFunction<SeriesInfo> seriesInfoRenderer = new SeriesInfoRenderer(printer);
         RenderFunction<DataFrameInfo> dfInfoRenderer = new DataFrameInfoRenderer(printer);
+        RenderFunction<GroupBy> groupByRenderer = new GroupByRenderer(printer);
 
         renderer.createRegistration(DataFrame.class)
                 .preferring(MIMEType.TEXT_PLAIN)
@@ -143,6 +146,11 @@ public class DFLibJupyter implements Extension {
                 .preferring(MIMEType.TEXT_PLAIN)
                 .supporting(MIMEType.TEXT_PLAIN)
                 .register(dfInfoRenderer);
+
+        renderer.createRegistration(GroupBy.class)
+                .preferring(MIMEType.TEXT_PLAIN)
+                .supporting(MIMEType.TEXT_PLAIN)
+                .register(groupByRenderer);
 
         renderer.createRegistration(EChartHtml.class)
                 .preferring(MIMEType.TEXT_HTML)

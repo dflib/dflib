@@ -1,6 +1,7 @@
 package org.dflib.print;
 
 import org.dflib.DataFrame;
+import org.dflib.GroupBy;
 import org.dflib.Series;
 
 import java.io.IOException;
@@ -41,6 +42,22 @@ public interface Printer {
     }
 
     /**
+     * Returns a String representation of GroupBy with format and truncation based on this printer parameters.
+     *
+     * @since 2.0.0
+     */
+    default String print(GroupBy gb) {
+        StringBuilder out = new StringBuilder();
+
+        try {
+            printTo(out, gb);
+        } catch (IOException e) {
+            throw new RuntimeException("Error printing GroupBy", e);
+        }
+        return out.toString();
+    }
+
+    /**
      * Prints Series data into the provided sink with format and truncation based on this printer parameters.
      *
      * @since 2.0.0
@@ -53,6 +70,13 @@ public interface Printer {
      * @since 2.0.0
      */
     void printTo(Appendable sink, DataFrame df) throws IOException;
+
+    /**
+     * Prints GroupBy data into the provided sink with format and truncation based on this printer parameters.
+     *
+     * @since 2.0.0
+     */
+    void printTo(Appendable sink, GroupBy gb) throws IOException;
 
     /**
      * @deprecated in favor of {@link #print(Series)}

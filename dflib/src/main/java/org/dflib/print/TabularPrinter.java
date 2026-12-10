@@ -1,6 +1,7 @@
 package org.dflib.print;
 
 import org.dflib.DataFrame;
+import org.dflib.GroupBy;
 import org.dflib.Series;
 
 import java.io.IOException;
@@ -25,5 +26,10 @@ public class TabularPrinter extends BasePrinter {
     @Override
     public void printTo(Appendable sink, Series<?> s) throws IOException {
         new SeriesTabularAppendable(sink, maxRows, maxValueChars).print(s);
+    }
+
+    @Override
+    public void printTo(Appendable sink, GroupBy gb) throws IOException {
+        new GroupByTabularAppendable(sink, maxRows, maxCols, maxValueChars).print(gb);
     }
 }

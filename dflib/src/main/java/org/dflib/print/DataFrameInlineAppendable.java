@@ -21,21 +21,23 @@ class DataFrameInlineAppendable extends InlineAppendable {
             return;
         }
 
-        SeriesTruncator<String> colTruncator = SeriesTruncator.create(df.getColumnsIndex(), maxCols);
+        print(DataFrameTruncator.create(df, maxRows), SeriesTruncator.create(df.getColumnsIndex(), maxCols));
+    }
+
+    void print(DataFrameTruncator rowTruncator, SeriesTruncator<String> colTruncator) throws IOException {
 
         // if no data, print column labels once
-        if (df.height() == 0) {
+        if (rowTruncator.head().height() == 0) {
             printColumnLabels(colTruncator);
             return;
         }
 
-        DataFrameTruncator rowTruncator = DataFrameTruncator.create(df, maxRows);
-        printData(rowTruncator.head, false, colTruncator);
-        if (rowTruncator.truncated) {
+        printData(rowTruncator.head(), false, colTruncator);
+        if (rowTruncator.truncated()) {
             printRowsSeparator();
         }
 
-        printData(rowTruncator.tail, true, colTruncator);
+        printData(rowTruncator.tail(), true, colTruncator);
     }
 
     private void printColumnLabels(SeriesTruncator<String> colTruncator) throws IOException {

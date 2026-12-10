@@ -42,4 +42,14 @@ public class CombinationHashTest {
         assertNotEquals(k1, k4);
         assertNotEquals(k1, k5);
     }
+
+    @Test
+    public void components() {
+        assertArrayEquals(new Object[]{"a", null}, new CombinationHash("a", null).components());
+        assertArrayEquals(new Object[]{"a", "b", "c"}, new CombinationHash(new CombinationHash("a", "b"), "c").components());
+        assertArrayEquals(new Object[]{"a", "b", "c"}, new CombinationHash("a", new CombinationHash("b", "c")).components());
+        assertArrayEquals(
+                new Object[]{"a", "b", "c", "d"},
+                new CombinationHash(new CombinationHash("a", "b"), new CombinationHash("c", "d")).components());
+    }
 }

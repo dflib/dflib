@@ -38,11 +38,6 @@ class SeriesTabularAppendable extends TabularAppendable {
         out.append(Integer.toString(h)).append(rowsLabel);
     }
 
-    private void printRowsSeparator() throws IOException {
-        printNewLine();
-        out.append("...");
-    }
-
     private void printData(TabularColumnData strings, int offset, int len) throws IOException {
         for (int i = 0; i < len; i++) {
             printNewLine();

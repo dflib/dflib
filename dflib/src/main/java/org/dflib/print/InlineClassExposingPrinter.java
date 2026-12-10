@@ -1,6 +1,7 @@
 package org.dflib.print;
 
 import org.dflib.DataFrame;
+import org.dflib.GroupBy;
 import org.dflib.Series;
 
 import java.io.IOException;
@@ -31,6 +32,19 @@ public class InlineClassExposingPrinter extends InlinePrinter {
         String name = df.getClass().getSimpleName();
         sink.append(name).append(" [");
         super.printTo(sink, df);
+        sink.append("]");
+    }
+
+    @Override
+    public void printTo(Appendable sink, GroupBy gb) throws IOException {
+        if (gb == null) {
+            sink.append("null");
+            return;
+        }
+
+        String name = gb.getClass().getSimpleName();
+        sink.append(name).append(" [");
+        super.printTo(sink, gb);
         sink.append("]");
     }
 }

@@ -29,24 +29,19 @@ class DataFrameTabularAppendable extends TabularAppendable {
 
             SeriesTruncator<String> colTruncator = SeriesTruncator.create(df.getColumnsIndex(), maxCols);
             TabularSeriesSplit colsSplit = new TabularSeriesSplit(
-                    makeStrings(df, rowTruncator.head, rowTruncator.tail, colTruncator.head),
-                    makeStrings(df, rowTruncator.head, rowTruncator.tail, colTruncator.tail),
+                    makeStrings(df, rowTruncator.head(), rowTruncator.tail(), colTruncator.head),
+                    makeStrings(df, rowTruncator.head(), rowTruncator.tail(), colTruncator.tail),
                     colTruncator.truncated
             );
 
-            // since tabular printer is multiline, start with a line break to ensure logger-induced prefixes don't break
-            // table alignment
-            printNewLine();
             printHeader(colsSplit);
-            printNewLine();
-            printHeaderSeparator(colsSplit);
-            printData(colsSplit, 1, rowTruncator.head.height());
+            printData(colsSplit, 1, rowTruncator.head().height());
 
-            if (rowTruncator.truncated) {
+            if (rowTruncator.truncated()) {
                 printRowsSeparator();
             }
 
-            printData(colsSplit, 1 + rowTruncator.head.height(), rowTruncator.tail.height());
+            printData(colsSplit, 1 + rowTruncator.head().height(), rowTruncator.tail().height());
         }
 
         int h = df.height();
@@ -60,76 +55,10 @@ class DataFrameTabularAppendable extends TabularAppendable {
                 .append(Integer.toString(w)).append(columnsLabel);
     }
 
-    private void printHeader(TabularSeriesSplit colsSplit) throws IOException {
-        int lw = colsSplit.left.length;
-        for (int i = 0; i < lw; i++) {
-            if (i > 0) {
-                out.append(" ");
-            }
-            colsSplit.left[i].printTo(out, 0);
-        }
-
-        if (colsSplit.truncated) {
-            out.append(" ...");
-        }
-
-        int rw = colsSplit.right.length;
-        for (int i = 0; i < rw; i++) {
-            out.append(" ");
-            colsSplit.right[i].printTo(out, 0);
-        }
-    }
-
-    private void printHeaderSeparator(TabularSeriesSplit colsSplit) throws IOException {
-
-        int lw = colsSplit.left.length;
-        for (int i = 0; i < lw; i++) {
-            if (i > 0) {
-                out.append(" ");
-            }
-            colsSplit.left[i].printSeparatorTo(out);
-        }
-
-        if (colsSplit.truncated) {
-            out.append("    ");
-        }
-
-        int rw = colsSplit.right.length;
-        for (int i = 0; i < rw; i++) {
-            out.append(" ");
-            colsSplit.right[i].printSeparatorTo(out);
-        }
-    }
-
-    private void printRowsSeparator() throws IOException {
-        printNewLine();
-        out.append("...");
-    }
-
     private void printData(TabularSeriesSplit colsSplit, int offset, int len) throws IOException {
-        int lw = colsSplit.left.length;
-        int rw = colsSplit.right.length;
-
         for (int i = 0; i < len; i++) {
             printNewLine();
-            for (int j = 0; j < lw; j++) {
-                if (j > 0) {
-                    out.append(" ");
-                }
-
-                colsSplit.left[j].printTo(out, offset);
-            }
-
-            if (colsSplit.truncated) {
-                out.append(" ...");
-            }
-
-            for (int j = 0; j < rw; j++) {
-                out.append(" ");
-                colsSplit.right[j].printTo(out, offset);
-            }
-
-            offset++;
+            printRow(colsSplit, offset + i);
         }
     }
 

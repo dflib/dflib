@@ -428,4 +428,9 @@ public class GroupBy {
 
         return new ColumnDataFrame(null, source.getColumnsIndex(), data);
     }
+
+    @Override
+    public String toString() {
+        return Environment.commonEnv().printer().print(this);
+    }
 }

@@ -1,5 +1,7 @@
 package org.dflib.map;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -14,6 +16,26 @@ public class CombinationHash {
     public CombinationHash(Object hash1, Object hash2) {
         this.hash1 = hash1;
         this.hash2 = hash2;
+    }
+
+    /**
+     * Returns key components left to right, with nested {@link CombinationHash} keys expanded.
+     *
+     * @since 2.0.0
+     */
+    public Object[] components() {
+        List<Object> components = new ArrayList<>();
+        appendComponents(components, this);
+        return components.toArray();
+    }
+
+    private static void appendComponents(List<Object> to, Object hash) {
+        if (hash instanceof CombinationHash ch) {
+            appendComponents(to, ch.hash1);
+            appendComponents(to, ch.hash2);
+        } else {
+            to.add(hash);
+        }
     }
 
     @Override
