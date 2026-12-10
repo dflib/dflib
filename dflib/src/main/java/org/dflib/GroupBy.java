@@ -211,7 +211,7 @@ public class GroupBy {
             trimmed.put(e.getKey(), e.getValue().head(len));
         }
 
-        return new GroupBy(source, trimmed, sorter);
+        return new GroupBy(source, trimmed, sorter, columnSetIndex);
     }
 
     /**
@@ -231,7 +231,7 @@ public class GroupBy {
             trimmed.put(e.getKey(), e.getValue().tail(len));
         }
 
-        return new GroupBy(source, trimmed, sorter);
+        return new GroupBy(source, trimmed, sorter, columnSetIndex);
     }
 
     /**
@@ -266,7 +266,7 @@ public class GroupBy {
             sorted.put(groupKey, sortedGroup);
         }
 
-        return new GroupBy(source, sorted, sorter);
+        return new GroupBy(source, sorted, sorter, columnSetIndex);
     }
 
     public GroupBy sort(String column, boolean ascending) {

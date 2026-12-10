@@ -332,6 +332,56 @@ public class GroupBy_SelectTest {
     }
 
     @Test
+    public void cols_Head() {
+        DataFrame df1 = DataFrame.foldByRow("a", "b").of(
+                1, "a",
+                2, "b",
+                1, "c",
+                0, "d",
+                1, "e");
+
+        new DataFrameAsserts(df1.group("a").cols("b").head(1).select(), "b")
+                .expectHeight(3)
+                .expectRow(0, "a")
+                .expectRow(1, "b")
+                .expectRow(2, "d");
+    }
+
+    @Test
+    public void cols_Tail() {
+        DataFrame df1 = DataFrame.foldByRow("a", "b").of(
+                1, "a",
+                2, "b",
+                1, "c",
+                0, "d",
+                1, "e");
+
+        new DataFrameAsserts(df1.group("a").cols("b").tail(1).select(), "b")
+                .expectHeight(3)
+                .expectRow(0, "e")
+                .expectRow(1, "b")
+                .expectRow(2, "d");
+    }
+
+    @Test
+    public void cols_Sort() {
+        DataFrame df1 = DataFrame.foldByRow("a", "b").of(
+                1, "a",
+                2, "b",
+                1, "c",
+                0, "d",
+                1, "e");
+
+        new DataFrameAsserts(df1.group("a").cols("b").sort("b", false).select(), "b")
+                .expectHeight(5)
+                .expectRow(0, "e")
+                .expectRow(1, "c")
+                .expectRow(2, "a")
+                .expectRow(3, "b")
+                .expectRow(4, "d");
+    }
+
+    @Test
     public void colsExcept_ByPredicate() {
         DataFrame df1 = DataFrame.foldByRow("a", "b").of(
                 1, "a",
