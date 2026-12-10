@@ -46,11 +46,11 @@ public interface DateExp extends Exp<LocalDate> {
     }
 
     default NumExp<Integer> day() {
-        return IntExp1.mapVal("year", this, LocalDate::getDayOfMonth);
+        return IntExp1.mapVal("day", this, LocalDate::getDayOfMonth);
     }
 
     default Condition lt(Exp<LocalDate> exp) {
-        return MapCondition2.mapVal("<", this, exp.castAsDate(), (d1, d2) -> d1.compareTo(d2) < 0);
+        return MapCondition2.mapVal("<", this, exp.castAsDate(), LocalDate::isBefore);
     }
 
     default Condition lt(LocalDate val) {
@@ -67,7 +67,7 @@ public interface DateExp extends Exp<LocalDate> {
     }
 
     default Condition le(Exp<LocalDate> exp) {
-        return MapCondition2.mapVal("<=", this, exp.castAsDate(), (d1, d2) -> d1.compareTo(d2) <= 0);
+        return MapCondition2.mapVal("<=", this, exp.castAsDate(), (d1, d2) -> !d1.isAfter(d2));
     }
 
     default Condition le(LocalDate val) {
@@ -84,7 +84,7 @@ public interface DateExp extends Exp<LocalDate> {
     }
 
     default Condition gt(Exp<LocalDate> exp) {
-        return MapCondition2.mapVal(">", this, exp.castAsDate(), (d1, d2) -> d1.compareTo(d2) > 0);
+        return MapCondition2.mapVal(">", this, exp.castAsDate(), LocalDate::isAfter);
     }
 
     default Condition gt(LocalDate val) {
@@ -101,7 +101,7 @@ public interface DateExp extends Exp<LocalDate> {
     }
 
     default Condition ge(Exp<LocalDate> exp) {
-        return MapCondition2.mapVal(">=", this, exp.castAsDate(), (d1, d2) -> d1.compareTo(d2) >= 0);
+        return MapCondition2.mapVal(">=", this, exp.castAsDate(), (d1, d2) -> !d1.isBefore(d2));
     }
 
     default Condition ge(LocalDate val) {
@@ -124,7 +124,7 @@ public interface DateExp extends Exp<LocalDate> {
                 this,
                 from.castAsDate(),
                 to.castAsDate(),
-                (d1, d2, d3) -> d1.compareTo(d2) >= 0 && d1.compareTo(d3) <= 0);
+                (d1, d2, d3) -> !d1.isBefore(d2) && !d1.isAfter(d3));
     }
 
     default Condition between(LocalDate from, LocalDate to) {

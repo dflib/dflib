@@ -50,7 +50,7 @@ public interface OffsetDateTimeExp extends Exp<OffsetDateTime> {
     }
 
     default NumExp<Integer> day() {
-        return IntExp1.mapVal("year", this, OffsetDateTime::getDayOfMonth);
+        return IntExp1.mapVal("day", this, OffsetDateTime::getDayOfMonth);
     }
 
     default NumExp<Integer> hour() {
@@ -74,7 +74,7 @@ public interface OffsetDateTimeExp extends Exp<OffsetDateTime> {
     }
 
     default Condition lt(Exp<OffsetDateTime> exp) {
-        return MapCondition2.mapVal("<", this, exp.castAsOffsetDateTime(), (d1, d2) -> d1.compareTo(d2) < 0);
+        return MapCondition2.mapVal("<", this, exp.castAsOffsetDateTime(), OffsetDateTime::isBefore);
     }
 
     default Condition lt(OffsetDateTime val) {
@@ -91,7 +91,7 @@ public interface OffsetDateTimeExp extends Exp<OffsetDateTime> {
     }
 
     default Condition le(Exp<OffsetDateTime> exp) {
-        return MapCondition2.mapVal("<=", this, exp.castAsOffsetDateTime(), (d1, d2) -> d1.compareTo(d2) <= 0);
+        return MapCondition2.mapVal("<=", this, exp.castAsOffsetDateTime(), (d1, d2) -> !d1.isAfter(d2));
     }
 
     default Condition le(OffsetDateTime val) {
@@ -108,7 +108,7 @@ public interface OffsetDateTimeExp extends Exp<OffsetDateTime> {
     }
 
     default Condition gt(Exp<OffsetDateTime> exp) {
-        return MapCondition2.mapVal(">", this, exp.castAsOffsetDateTime(), (d1, d2) -> d1.compareTo(d2) > 0);
+        return MapCondition2.mapVal(">", this, exp.castAsOffsetDateTime(), OffsetDateTime::isAfter);
     }
 
     default Condition gt(OffsetDateTime val) {
@@ -125,7 +125,7 @@ public interface OffsetDateTimeExp extends Exp<OffsetDateTime> {
     }
 
     default Condition ge(Exp<OffsetDateTime> exp) {
-        return MapCondition2.mapVal(">=", this, exp.castAsOffsetDateTime(), (d1, d2) -> d1.compareTo(d2) >= 0);
+        return MapCondition2.mapVal(">=", this, exp.castAsOffsetDateTime(), (d1, d2) -> !d1.isBefore(d2));
     }
 
     default Condition ge(OffsetDateTime val) {
@@ -148,7 +148,7 @@ public interface OffsetDateTimeExp extends Exp<OffsetDateTime> {
                 this,
                 from.castAsOffsetDateTime(),
                 to.castAsOffsetDateTime(),
-                (d1, d2, d3) -> d1.compareTo(d2) >= 0 && d1.compareTo(d3) <= 0);
+                (d1, d2, d3) -> !d1.isBefore(d2) && !d1.isAfter(d3));
     }
 
 

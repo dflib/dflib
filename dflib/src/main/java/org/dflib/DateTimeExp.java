@@ -50,7 +50,7 @@ public interface DateTimeExp extends Exp<LocalDateTime> {
     }
 
     default NumExp<Integer> day() {
-        return IntExp1.mapVal("year", this, LocalDateTime::getDayOfMonth);
+        return IntExp1.mapVal("day", this, LocalDateTime::getDayOfMonth);
     }
 
     default NumExp<Integer> hour() {
@@ -70,7 +70,7 @@ public interface DateTimeExp extends Exp<LocalDateTime> {
     }
 
     default Condition lt(Exp<LocalDateTime> exp) {
-        return MapCondition2.mapVal("<", this, exp.castAsDateTime(), (d1, d2) -> d1.compareTo(d2) < 0);
+        return MapCondition2.mapVal("<", this, exp.castAsDateTime(), LocalDateTime::isBefore);
     }
 
     default Condition lt(LocalDateTime val) {
@@ -87,7 +87,7 @@ public interface DateTimeExp extends Exp<LocalDateTime> {
     }
 
     default Condition le(Exp<LocalDateTime> exp) {
-        return MapCondition2.mapVal("<=", this, exp.castAsDateTime(), (d1, d2) -> d1.compareTo(d2) <= 0);
+        return MapCondition2.mapVal("<=", this, exp.castAsDateTime(), (d1, d2) -> !d1.isAfter(d2));
     }
 
     default Condition le(LocalDateTime val) {
@@ -104,7 +104,7 @@ public interface DateTimeExp extends Exp<LocalDateTime> {
     }
 
     default Condition gt(Exp<LocalDateTime> exp) {
-        return MapCondition2.mapVal(">", this, exp.castAsDateTime(), (d1, d2) -> d1.compareTo(d2) > 0);
+        return MapCondition2.mapVal(">", this, exp.castAsDateTime(), LocalDateTime::isAfter);
     }
 
     default Condition gt(LocalDateTime val) {
@@ -121,7 +121,7 @@ public interface DateTimeExp extends Exp<LocalDateTime> {
     }
 
     default Condition ge(Exp<LocalDateTime> exp) {
-        return MapCondition2.mapVal(">=", this, exp.castAsDateTime(), (d1, d2) -> d1.compareTo(d2) >= 0);
+        return MapCondition2.mapVal(">=", this, exp.castAsDateTime(), (d1, d2) -> !d1.isBefore(d2));
     }
 
     default Condition ge(LocalDateTime val) {
@@ -144,7 +144,7 @@ public interface DateTimeExp extends Exp<LocalDateTime> {
                 this,
                 from.castAsDateTime(),
                 to.castAsDateTime(),
-                (d1, d2, d3) -> d1.compareTo(d2) >= 0 && d1.compareTo(d3) <= 0);
+                (d1, d2, d3) -> !d1.isBefore(d2) && !d1.isAfter(d3));
     }
 
 
