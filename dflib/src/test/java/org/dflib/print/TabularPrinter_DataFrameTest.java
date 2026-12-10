@@ -102,6 +102,30 @@ public class TabularPrinter_DataFrameTest {
     }
 
     @Test
+    public void print_TruncateColumns_KeepOwnAlignment() {
+
+        // after column truncation the right section must keep its own alignment,
+        // not the one of the column at the same subset index in the full df
+        DataFrame df = DataFrame
+                .byColumn("col1", "col2", "col3")
+                .of(
+                        Series.of("one", "two", "three", "four"),
+                        Series.ofInt(1, 2, 3, 4),
+                        Series.ofInt(10, 20, 30, 40));
+
+        TabularPrinter p = new TabularPrinter(5, 2, 10);
+
+        assertEquals(LS +
+                "col1  ... col3" + LS +
+                "-----     ----" + LS +
+                "one   ...   10" + LS +
+                "two   ...   20" + LS +
+                "three ...   30" + LS +
+                "four  ...   40" + LS +
+                "4 rows x 3 columns", p.print(df));
+    }
+
+    @Test
     public void print_TruncateToOneColumn() {
         TabularPrinter p = new TabularPrinter(2, 1, 10);
 

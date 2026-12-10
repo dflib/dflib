@@ -149,7 +149,7 @@ class DataFrameTabularAppendable extends TabularAppendable {
 
         for (int i = 0; i < w; i++) {
             builders[i] = TabularColumnData
-                    .builder(df.getColumn(i).getInferredType(), workerH, maxColumnChars)
+                    .builder(df.getColumn(positions[i]).getInferredType(), workerH, maxColumnChars)
 
                     // the first value is column label
                     .append(columns.get(i));
