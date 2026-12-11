@@ -2,6 +2,7 @@ package org.dflib.csv;
 
 import org.dflib.ByteSource;
 import org.dflib.DataFrame;
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.format.CsvFormat;
 import org.dflib.csv.parser.format.Escape;
 import org.dflib.csv.parser.format.LineBreak;
@@ -53,7 +54,7 @@ public class CsvLoader_ImperfectSourceTest {
 
     @Test
     public void incompleteRows_Primitives() {
-        IllegalStateException e = assertThrows(IllegalStateException.class, () ->
+        CsvParseException e = assertThrows(CsvParseException.class, () ->
                 new CsvLoader().intCol("C").load(INCOMPLETE_ROWS));
         assertEquals("Can't convert value of column 'C': missing or null value, and no default is set for the int " +
                 "column (row 3): 3,4", e.getMessage());

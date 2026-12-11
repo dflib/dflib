@@ -2,6 +2,7 @@ package org.dflib.csv;
 
 import org.dflib.ByteSource;
 import org.dflib.DataFrame;
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.format.CsvFormat;
 import org.dflib.csv.parser.format.Quote;
 import org.dflib.junit.DataFrameAsserts;
@@ -154,7 +155,7 @@ public class CsvLoader_EmptyValuesTest {
                 .intCol(0)
                 .intCol(1);
 
-        IllegalStateException e = assertThrows(IllegalStateException.class, () -> loader.load(EMPTY_WHOLES));
+        CsvParseException e = assertThrows(CsvParseException.class, () -> loader.load(EMPTY_WHOLES));
         assertTrue(e.getMessage().startsWith("Can't convert value of column 'One'"), e.getMessage());
         assertInstanceOf(NumberFormatException.class, e.getCause().getCause());
     }
@@ -179,7 +180,7 @@ public class CsvLoader_EmptyValuesTest {
                 .longCol(0)
                 .longCol(1);
 
-        IllegalStateException e = assertThrows(IllegalStateException.class, () -> loader.load(EMPTY_WHOLES));
+        CsvParseException e = assertThrows(CsvParseException.class, () -> loader.load(EMPTY_WHOLES));
         assertTrue(e.getMessage().startsWith("Can't convert value of column 'One'"), e.getMessage());
         assertInstanceOf(NumberFormatException.class, e.getCause().getCause());
     }

@@ -1,6 +1,7 @@
 package org.dflib.csv;
 
 import org.dflib.DataFrame;
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.format.CsvFormat;
 import org.dflib.csv.parser.format.LineBreak;
 import org.dflib.csv.parser.format.Trim;
@@ -164,7 +165,7 @@ public class CsvLoader_ShortRowsTest {
     public void primitiveWithoutDefault() {
         String csv = "a,b\n1,2\n3\n";
 
-        IllegalStateException e = assertThrows(IllegalStateException.class,
+        CsvParseException e = assertThrows(CsvParseException.class,
                 () -> new CsvLoader().boolCol("b").load(new StringReader(csv)));
 
         assertEquals("Can't convert value of column 'b': missing or null value, and no default is set for the " +
