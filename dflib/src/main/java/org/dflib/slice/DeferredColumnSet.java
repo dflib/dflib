@@ -26,6 +26,7 @@ import org.dflib.row.DynamicColsRowBuilder;
 import org.dflib.series.RowMappedSeries;
 
 import java.util.Map;
+import java.util.function.IntFunction;
 import java.util.function.UnaryOperator;
 
 /**
@@ -68,8 +69,18 @@ public class DeferredColumnSet implements ColumnSet {
     }
 
     @Override
+    public ColumnSet expand(IntFunction<String> namer, Exp<? extends Iterable<?>> splitExp) {
+        return expandedDelegate(ColumnSets.appendNamed(source, ColumnSets.mapIterables(source, splitExp), namer));
+    }
+
+    @Override
     public ColumnSet expandArray(Exp<? extends Object[]> splitExp) {
         return expandedDelegate(ColumnSets.mapArrays(source, splitExp));
+    }
+
+    @Override
+    public ColumnSet expandArray(IntFunction<String> namer, Exp<? extends Object[]> splitExp) {
+        return expandedDelegate(ColumnSets.appendNamed(source, ColumnSets.mapArrays(source, splitExp), namer));
     }
 
     @Override
@@ -496,7 +507,10 @@ public class DeferredColumnSet implements ColumnSet {
                 ? new DeferredColumnSet(source, sourceColumns, null)
                 : this;
 
-        DataFrame expanded = expansionDelegate.merge(expansionColumns);
+        return expandedDelegate(expansionDelegate.merge(expansionColumns));
+    }
+
+    private ColumnSet expandedDelegate(DataFrame expanded) {
 
         // TODO: needlessly copying columns of "expanded" as there's no direct access to them
         int w = expanded.width();

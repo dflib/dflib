@@ -142,5 +142,33 @@ public class ColumnSet_Select_ExpandArrayTest {
                 .expectRow(2, 3, "z", "one", "two", "three");
     }
 
+    @Test
+    public void namer_cols() {
+        DataFrame df = DataFrame.foldByRow("a", "b")
+                .of(1, "x", 2, "y")
+                .cols("a", "p_1", "p_0")
+                .expandArray(i -> "p_" + i, $val(new String[]{"one", "two"}))
+                .select();
 
+        new DataFrameAsserts(df, "a", "p_1", "p_0")
+                .expectHeight(2)
+                .expectRow(0, 1, "two", "one")
+                .expectRow(1, 2, "two", "one");
+    }
+
+    @Test
+    public void namer_cols_Compact() {
+        DataFrame df = DataFrame.foldByRow("a")
+                .of(1, 2)
+                .cols("p_1", "a")
+                .compactInt(-1)
+                .expandArray(i -> "p_" + i, $int("a").mapVal(i -> new Integer[]{i * 10, i * 100}))
+                .select();
+
+        new DataFrameAsserts(df, "p_1", "a")
+                .expectHeight(2)
+                .expectIntColumns("p_1", "a")
+                .expectRow(0, 100, 1)
+                .expectRow(1, 200, 2);
+    }
 }

@@ -3,6 +3,7 @@ package org.dflib;
 import org.dflib.unit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import static org.dflib.Exp.*;
@@ -172,5 +173,79 @@ public class ColumnSet_Select_ExpandTest {
                 .expectRow(0, 1, "x", "one", null, null)
                 .expectRow(1, 2, "y", "one", "two", null)
                 .expectRow(2, 3, "z", "one", "two", "three");
+    }
+
+    @Test
+    public void namer_cols() {
+        DataFrame df = DataFrame.foldByRow("a", "b")
+                .of(1, "x", 2, "y")
+                .cols("a", "p_1", "p_0")
+                .expand(i -> "p_" + i, $val(List.of("one", "two")))
+                .select();
+
+        new DataFrameAsserts(df, "a", "p_1", "p_0")
+                .expectHeight(2)
+                .expectRow(0, 1, "two", "one")
+                .expectRow(1, 2, "two", "one");
+    }
+
+    @Test
+    public void namer_allCols_Exps() {
+        DataFrame df = DataFrame.foldByRow("a", "b")
+                .of(1, "x/y", 2, "m/n")
+                .cols()
+                .expand(i -> "p_" + i, $str("b").split('/').mapVal(Arrays::asList))
+                .select("a, p_0 as x, p_1 as y");
+
+        new DataFrameAsserts(df, "a", "x", "y")
+                .expectHeight(2)
+                .expectRow(0, 1, "x", "y")
+                .expectRow(1, 2, "m", "n");
+    }
+
+    @Test
+    public void namer_ql_listCol() {
+        DataFrame df = DataFrame.foldByRow("a", "b")
+                .of(
+                        1, List.of("x", "y"),
+                        2, List.of("a", "b"))
+                .cols("a", "s1", "s0")
+                .expand(i -> "s" + i, "b")
+                .select();
+
+        new DataFrameAsserts(df, "a", "s1", "s0")
+                .expectHeight(2)
+                .expectRow(0, 1, "y", "x")
+                .expectRow(1, 2, "b", "a");
+    }
+
+    @Test
+    public void namer_QuotedName() {
+        DataFrame df = DataFrame.foldByRow("a", "b")
+                .of(1, "x", 2, "y")
+                .cols()
+                .expand(i -> "p " + i, $val(List.of("one", "two")))
+                .select("a, `p 1` as x");
+
+        new DataFrameAsserts(df, "a", "x")
+                .expectHeight(2)
+                .expectRow(0, 1, "two")
+                .expectRow(1, 2, "two");
+    }
+
+    @Test
+    public void namer_Compact() {
+        DataFrame df = DataFrame.foldByRow("a")
+                .of(1, 2)
+                .cols()
+                .compactInt(-1)
+                .expand(i -> "p_" + i, $int("a").mapVal(i -> List.of(i * 10, i * 100)))
+                .select();
+
+        new DataFrameAsserts(df, "a", "p_0", "p_1")
+                .expectHeight(2)
+                .expectIntColumns("a", "p_0", "p_1")
+                .expectRow(0, 1, 10, 100)
+                .expectRow(1, 2, 20, 200);
     }
 }
