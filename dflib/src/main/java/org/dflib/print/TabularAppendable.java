@@ -35,42 +35,42 @@ abstract class TabularAppendable {
 
     private void printHeaderSeparator(TabularSeriesSplit colsSplit) throws IOException {
 
-        int lw = colsSplit.left.length;
+        int lw = colsSplit.left().length;
         for (int i = 0; i < lw; i++) {
             if (i > 0) {
                 out.append(" ");
             }
-            colsSplit.left[i].printSeparatorTo(out);
+            colsSplit.left()[i].printSeparatorTo(out);
         }
 
-        if (colsSplit.truncated) {
+        if (colsSplit.truncated()) {
             out.append("    ");
         }
 
-        int rw = colsSplit.right.length;
+        int rw = colsSplit.right().length;
         for (int i = 0; i < rw; i++) {
             out.append(" ");
-            colsSplit.right[i].printSeparatorTo(out);
+            colsSplit.right()[i].printSeparatorTo(out);
         }
     }
 
     protected void printRow(TabularSeriesSplit colsSplit, int pos) throws IOException {
-        int lw = colsSplit.left.length;
+        int lw = colsSplit.left().length;
         for (int i = 0; i < lw; i++) {
             if (i > 0) {
                 out.append(" ");
             }
-            colsSplit.left[i].printTo(out, pos);
+            colsSplit.left()[i].printTo(out, pos);
         }
 
-        if (colsSplit.truncated) {
+        if (colsSplit.truncated()) {
             out.append(" ...");
         }
 
-        int rw = colsSplit.right.length;
+        int rw = colsSplit.right().length;
         for (int i = 0; i < rw; i++) {
             out.append(" ");
-            colsSplit.right[i].printTo(out, pos);
+            colsSplit.right()[i].printTo(out, pos);
         }
     }
 }

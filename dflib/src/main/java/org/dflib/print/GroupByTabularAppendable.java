@@ -36,7 +36,7 @@ class GroupByTabularAppendable extends TabularAppendable {
         if (kw + w > 0) {
 
             SeriesTruncator<String> colTruncator = SeriesTruncator.create(source.getColumnsIndex(), maxCols);
-            Series<String> cols = colTruncator.head.concat(colTruncator.tail);
+            Series<String> cols = colTruncator.head().concat(colTruncator.tail());
             int[] positions = source.getColumnsIndex().positions(cols.toArray(new String[0]));
 
             int h = 1 + height(groups.head()) + height(groups.tail());
@@ -61,11 +61,11 @@ class GroupByTabularAppendable extends TabularAppendable {
                 columns[i] = builders[i].build();
             }
 
-            int lw = kw + colTruncator.head.size();
+            int lw = kw + colTruncator.head().size();
             TabularSeriesSplit colsSplit = new TabularSeriesSplit(
                     Arrays.copyOfRange(columns, 0, lw),
                     Arrays.copyOfRange(columns, lw, columns.length),
-                    colTruncator.truncated);
+                    colTruncator.truncated());
 
             printHeader(colsSplit);
             int pos = printGroups(groups.head(), colsSplit, kw, 1);
@@ -107,7 +107,7 @@ class GroupByTabularAppendable extends TabularAppendable {
             if (rows.truncated()) {
                 printNewLine();
                 for (int j = 0; j < kw; j++) {
-                    colsSplit.left[j].printTo(out, pos);
+                    colsSplit.left()[j].printTo(out, pos);
                     out.append(" ");
                 }
                 out.append("...");

@@ -41,8 +41,8 @@ class DataFrameInlineAppendable extends InlineAppendable {
     }
 
     private void printColumnLabels(SeriesTruncator<String> colTruncator) throws IOException {
-        int lw = colTruncator.head.size();
-        int rw = colTruncator.tail.size();
+        int lw = colTruncator.head().size();
+        int rw = colTruncator.tail().size();
 
         for (int i = 0; i < lw; i++) {
 
@@ -50,17 +50,17 @@ class DataFrameInlineAppendable extends InlineAppendable {
                 out.append(",");
             }
 
-            printTruncate(colTruncator.head.get(i));
+            printTruncate(colTruncator.head().get(i));
             out.append(":");
         }
 
-        if (colTruncator.truncated) {
+        if (colTruncator.truncated()) {
             out.append(",...");
         }
 
         for (int i = 0; i < rw; i++) {
             out.append(",");
-            printTruncate(colTruncator.tail.get(i));
+            printTruncate(colTruncator.tail().get(i));
             out.append(":");
         }
     }
@@ -71,10 +71,10 @@ class DataFrameInlineAppendable extends InlineAppendable {
 
     private void printData(DataFrame df, boolean startWithComma, SeriesTruncator<String> colTruncator) throws IOException {
 
-        int lw = colTruncator.head.size();
-        int rw = colTruncator.tail.size();
+        int lw = colTruncator.head().size();
+        int rw = colTruncator.tail().size();
 
-        int[] rightPositions = df.getColumnsIndex().positions(colTruncator.tail.toArray(new String[0]));
+        int[] rightPositions = df.getColumnsIndex().positions(colTruncator.tail().toArray(new String[0]));
 
         boolean comma = startWithComma;
         for (RowProxy p : df) {
@@ -91,12 +91,12 @@ class DataFrameInlineAppendable extends InlineAppendable {
                     out.append(",");
                 }
 
-                printTruncate(colTruncator.head.get(j));
+                printTruncate(colTruncator.head().get(j));
                 out.append(":");
                 printTruncate(ValuePrinter.print(p.get(j)));
             }
 
-            if (colTruncator.truncated) {
+            if (colTruncator.truncated()) {
                 out.append(",...");
             }
 
@@ -104,7 +104,7 @@ class DataFrameInlineAppendable extends InlineAppendable {
 
                 out.append(",");
 
-                printTruncate(colTruncator.tail.get(j));
+                printTruncate(colTruncator.tail().get(j));
                 out.append(":");
                 printTruncate(ValuePrinter.print(p.get(rightPositions[j])));
             }

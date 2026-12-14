@@ -13,10 +13,9 @@ public class SeriesTruncatorTest {
         Series<Integer> s = new IntSequenceSeries(0, 10);
         SeriesTruncator<?> tr = SeriesTruncator.create(s, 5);
 
-        assertSame(s, tr.series);
-        assertTrue(tr.truncated);
-        assertEquals(3, tr.head.size());
-        assertEquals(2, tr.tail.size());
+        assertTrue(tr.truncated());
+        assertEquals(3, tr.head().size());
+        assertEquals(2, tr.tail().size());
     }
 
     @Test
@@ -24,10 +23,9 @@ public class SeriesTruncatorTest {
         Series<Integer> s = new IntSequenceSeries(0, 10);
         SeriesTruncator<?> tr = SeriesTruncator.create(s, 6);
 
-        assertSame(s, tr.series);
-        assertTrue(tr.truncated);
-        assertEquals(3, tr.head.size());
-        assertEquals(3, tr.tail.size());
+        assertTrue(tr.truncated());
+        assertEquals(3, tr.head().size());
+        assertEquals(3, tr.tail().size());
     }
 
     @Test
@@ -35,10 +33,9 @@ public class SeriesTruncatorTest {
         Series<Integer> s = new IntSequenceSeries(0, 10);
         SeriesTruncator<?> tr = SeriesTruncator.create(s, 2);
 
-        assertSame(s, tr.series);
-        assertTrue(tr.truncated);
-        assertEquals(1, tr.head.size());
-        assertEquals(1, tr.tail.size());
+        assertTrue(tr.truncated());
+        assertEquals(1, tr.head().size());
+        assertEquals(1, tr.tail().size());
     }
 
     @Test
@@ -46,10 +43,9 @@ public class SeriesTruncatorTest {
         Series<Integer> s = new IntSequenceSeries(0, 10);
         SeriesTruncator<?> tr = SeriesTruncator.create(s, 1);
 
-        assertSame(s, tr.series);
-        assertTrue(tr.truncated);
-        assertEquals(1, tr.head.size());
-        assertEquals(0, tr.tail.size());
+        assertTrue(tr.truncated());
+        assertEquals(1, tr.head().size());
+        assertEquals(0, tr.tail().size());
     }
 
     @Test
@@ -57,9 +53,8 @@ public class SeriesTruncatorTest {
         Series<Integer> s = new IntSequenceSeries(0, 10);
         SeriesTruncator<?> tr = SeriesTruncator.create(s, 0);
 
-        assertSame(s, tr.series);
-        assertTrue(tr.truncated);
-        assertEquals(1, tr.head.size());
-        assertEquals(0, tr.tail.size());
+        assertTrue(tr.truncated());
+        assertEquals(1, tr.head().size());
+        assertEquals(0, tr.tail().size());
     }
 }

@@ -19,13 +19,13 @@ public class SeriesInlineAppendable extends InlineAppendable {
 
         SeriesTruncator<?> truncator = SeriesTruncator.create(s, maxRows);
 
-        printData(truncator.head, false);
+        printData(truncator.head(), false);
 
-        if (truncator.truncated) {
+        if (truncator.truncated()) {
             printRowsSeparator();
         }
 
-        printData(truncator.tail, true);
+        printData(truncator.tail(), true);
     }
 
     private void printRowsSeparator() throws IOException {

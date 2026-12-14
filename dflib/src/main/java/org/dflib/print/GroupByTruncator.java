@@ -18,13 +18,13 @@ record GroupByTruncator(Group[] head, Group[] tail, boolean truncated) {
         }
 
         SeriesTruncator<Object> keys = SeriesTruncator.create(Series.of(gb.getGroupKeys().toArray()), maxRows);
-        int shown = keys.head.size() + keys.tail.size();
+        int shown = keys.head().size() + keys.tail().size();
         int maxGroupRows = maxRows / Math.max(1, shown);
 
         return new GroupByTruncator(
-                groups(gb, keys.head, maxGroupRows),
-                groups(gb, keys.tail, maxGroupRows),
-                keys.truncated);
+                groups(gb, keys.head(), maxGroupRows),
+                groups(gb, keys.tail(), maxGroupRows),
+                keys.truncated());
     }
 
     private static Group[] groups(GroupBy gb, Series<Object> keys, int maxGroupRows) {

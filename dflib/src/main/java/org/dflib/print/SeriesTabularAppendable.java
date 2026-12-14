@@ -25,13 +25,13 @@ class SeriesTabularAppendable extends TabularAppendable {
         }
 
         SeriesTruncator<?> truncator = SeriesTruncator.create(s, maxRows);
-        TabularColumnData strings = makeStrings(s, truncator.head, truncator.tail);
+        TabularColumnData strings = makeStrings(s, truncator.head(), truncator.tail());
 
-        printData(strings, 0, truncator.head.size());
-        if (truncator.truncated) {
+        printData(strings, 0, truncator.head().size());
+        if (truncator.truncated()) {
             printRowsSeparator();
         }
-        printData(strings, truncator.head.size(), truncator.tail.size());
+        printData(strings, truncator.head().size(), truncator.tail().size());
 
         String rowsLabel = h == 1 ? " element" : " elements";
         printNewLine();

@@ -29,9 +29,9 @@ class DataFrameTabularAppendable extends TabularAppendable {
 
             SeriesTruncator<String> colTruncator = SeriesTruncator.create(df.getColumnsIndex(), maxCols);
             TabularSeriesSplit colsSplit = new TabularSeriesSplit(
-                    makeStrings(df, rowTruncator.head(), rowTruncator.tail(), colTruncator.head),
-                    makeStrings(df, rowTruncator.head(), rowTruncator.tail(), colTruncator.tail),
-                    colTruncator.truncated
+                    makeStrings(df, rowTruncator.head(), rowTruncator.tail(), colTruncator.head()),
+                    makeStrings(df, rowTruncator.head(), rowTruncator.tail(), colTruncator.tail()),
+                    colTruncator.truncated()
             );
 
             printHeader(colsSplit);
