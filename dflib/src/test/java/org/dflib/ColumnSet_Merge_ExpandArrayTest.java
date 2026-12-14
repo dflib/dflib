@@ -4,6 +4,7 @@ import org.dflib.unit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
 
 import static org.dflib.Exp.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class ColumnSet_Merge_ExpandArrayTest {
 
@@ -162,5 +163,71 @@ public class ColumnSet_Merge_ExpandArrayTest {
                 .expectRow(0, 1, "x", "one", null, null)
                 .expectRow(1, 2, "y", null, null, null)
                 .expectRow(2, 3, "z", "one", "two", "three");
+    }
+
+    @Test
+    public void namer_VaryingSize() {
+        DataFrame df = DataFrame.foldByRow("a", "b")
+                .of(1, "x", 2, "y", 3, "z")
+                .cols()
+                .expandArray(i -> "p_" + i, $int("a").mapVal(i -> switch (i) {
+                    case 1 -> new String[]{"one"};
+                    case 3 -> new String[]{"one", "two", "three"};
+                    default -> null;
+                }))
+                .merge();
+
+        new DataFrameAsserts(df, "a", "b", "p_0", "p_1", "p_2")
+                .expectHeight(3)
+                .expectRow(0, 1, "x", "one", null, null)
+                .expectRow(1, 2, "y", null, null, null)
+                .expectRow(2, 3, "z", "one", "two", "three");
+    }
+
+    @Test
+    public void namer_cols_Transform() {
+        DataFrame df = DataFrame.foldByRow("a", "b")
+                .of(1, "x", 2, "y")
+                .cols("a", "p_1")
+                .expandArray(i -> "p_" + i, $val(new String[]{"one", "two"}))
+                .merge(
+                        $int("a").mul(2),
+                        concat($str("p_1"), "->")
+                );
+
+        new DataFrameAsserts(df, "a", "b", "p_0", "p_1")
+                .expectHeight(2)
+                .expectRow(0, 2, "x", "one", "two->")
+                .expectRow(1, 4, "y", "one", "two->");
+    }
+
+    @Test
+    public void namer_ExistingColumn() {
+        DataFrame df = DataFrame.foldByRow("a", "p_1").of(1, "x", 2, "y");
+
+        assertThrows(IllegalArgumentException.class, () -> df.cols().expandArray(i -> "p_" + i, $val(new String[]{"one", "two"})));
+        assertThrows(IllegalArgumentException.class, () -> df.cols("a", "p_1").expandArray(i -> "p_" + i, $val(new String[]{"one", "two"})));
+    }
+
+    @Test
+    public void namer() {
+        DataFrame df = DataFrame.foldByRow("a", "b")
+                .of(1, "x", 2, "y")
+                .cols("a")
+                .expandArray(i -> "c" + (i + 1), $val(new String[]{"one", "two"}))
+                .merge();
+
+        new DataFrameAsserts(df, "a", "b", "c1", "c2")
+                .expectHeight(2)
+                .expectRow(0, 1, "x", "one", "two")
+                .expectRow(1, 2, "y", "one", "two");
+    }
+
+    @Test
+    public void namer_DuplicateName() {
+        DataFrame df = DataFrame.foldByRow("a", "b").of(1, "x", 2, "y");
+
+        assertThrows(IllegalArgumentException.class, () -> df.cols().expandArray(i -> "x", $val(new String[]{"one", "two"})));
+        assertThrows(IllegalArgumentException.class, () -> df.cols("a").expandArray(i -> "x", $val(new String[]{"one", "two"})));
     }
 }

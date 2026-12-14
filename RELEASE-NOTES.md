@@ -1,6 +1,7 @@
 ## Release 2.0.0-M8
 
 * #290 Printer support for GroupBy
+* #509 "ColumnSet.expand...(..)" - explicit naming prefix
 * #558 UDF support in QL
 * #567 QL: context-based functions
 * #578 Static cast methods in Udf interfaces
