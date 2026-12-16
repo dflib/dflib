@@ -1,5 +1,6 @@
 package org.dflib.csv.parser.format;
 
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.test.DfParserAsserts;
 import org.junit.jupiter.api.Test;
 
@@ -302,7 +303,7 @@ class LineBreakTest {
                 id,value
                 1,"val"ue""";
 
-        assertThrows(IllegalStateException.class, () ->
+        assertThrows(CsvParseException.class, () ->
                 new DfParserAsserts(csv, "id", "value"));
     }
 

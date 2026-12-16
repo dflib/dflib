@@ -1,11 +1,42 @@
 package org.dflib.csv;
 
+import org.dflib.ByteSource;
 import org.dflib.DataFrame;
+import org.dflib.csv.exceptions.CsvReadException;
 import org.dflib.junit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.io.InputStream;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class CsvLoader_BOMTest extends BaseCsvTest {
+
+    @Test
+    void closesSourceWhenBomReadFails() {
+        IOException readFailure = new IOException("read failed");
+        IOException closeFailure = new IOException("close failed");
+        ByteSource source = () -> new InputStream() {
+            @Override
+            public int read() throws IOException {
+                throw readFailure;
+            }
+
+            @Override
+            public void close() throws IOException {
+                throw closeFailure;
+            }
+        };
+
+        CsvReadException e = assertThrows(CsvReadException.class,
+                () -> new CsvLoader().checkByteOrderMark().load(source));
+        assertSame(readFailure, e.getCause());
+        assertEquals(1, readFailure.getSuppressed().length);
+        assertSame(closeFailure, readFailure.getSuppressed()[0]);
+    }
 
     @Test
     void bom_unchecked() {

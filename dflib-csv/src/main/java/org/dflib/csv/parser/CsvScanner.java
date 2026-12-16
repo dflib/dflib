@@ -1,5 +1,8 @@
 package org.dflib.csv.parser;
 
+import org.dflib.csv.exceptions.CsvBufferOverflowException;
+import org.dflib.csv.exceptions.CsvParseException;
+import org.dflib.csv.exceptions.CsvReadException;
 import org.dflib.csv.parser.context.DataSlice;
 import org.dflib.csv.parser.context.ParserContext;
 import org.dflib.csv.parser.format.LineBreak;
@@ -86,12 +89,11 @@ final class CsvScanner {
                 // keep the slice in sync with the (possibly compacted) buffer for the error reporting
                 ruleSlice.setFrom(lastParsePos);
             }
-
             if (!context.stopRequested()) {
                 eof(rule);
             }
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new CsvReadException("Error reading CSV", e);
         } catch (IllegalStateException e) {
             throw withLocation(e, ruleSlice.from());
         }
@@ -146,14 +148,14 @@ final class CsvScanner {
     /**
      * Adds the row number and the line text to a parsing error.
      */
-    private IllegalStateException withLocation(IllegalStateException e, int position) {
+    private CsvParseException withLocation(IllegalStateException e, int position) {
         String message = e.getMessage() != null ? e.getMessage() : "Parsing error";
 
         // offset rows are not counted by the context, and can't fail
         int row = Math.max(0, ruleFlow.config.offset()) + context.rowsRead() + 1;
         String excerpt = excerpt(readBuffer.array(), position, readBuffer.limit());
 
-        return new IllegalStateException(message + " (row " + row + ")"
+        return new CsvParseException(message + " (row " + row + ")"
                 + (excerpt.isEmpty() ? "" : ": " + excerpt), e);
     }
 
@@ -223,7 +225,8 @@ final class CsvScanner {
             // the buffer is full — grow
             int newSize = readBuffer.capacity() * 2;
             if (newSize > MAX_BUFFER_SIZE) {
-                throw new RuntimeException("Char buffer is too small to read a single value");
+                throw new CsvBufferOverflowException("CSV record exceeds the scanner buffer limit of "
+                        + MAX_BUFFER_SIZE + " characters");
             }
 
             CharBuffer newBuffer = CharBuffer.allocate(newSize);

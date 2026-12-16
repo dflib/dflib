@@ -3,6 +3,7 @@ package org.dflib.csv;
 import org.dflib.ByteSource;
 import org.dflib.DataFrame;
 import org.dflib.codec.Codec;
+import org.dflib.csv.exceptions.CsvWriteException;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -126,7 +127,9 @@ public class CsvSaver_SaveTargetsTest {
             }
         };
 
-        assertThrows(UncheckedIOException.class, () -> Csv.saver().compression(failing).save(DF, out));
+        CsvWriteException e = assertThrows(CsvWriteException.class,
+                () -> Csv.saver().compression(failing).save(DF, out));
+        assertInstanceOf(IOException.class, e.getCause());
         assertTrue(closed[0]);
     }
 
@@ -139,7 +142,7 @@ public class CsvSaver_SaveTargetsTest {
             }
         };
 
-        RuntimeException e = assertThrows(RuntimeException.class, () -> Csv.saver().save(DF, failing));
+        CsvWriteException e = assertThrows(CsvWriteException.class, () -> Csv.saver().save(DF, failing));
         assertInstanceOf(IOException.class, e.getCause());
     }
 
@@ -162,14 +165,14 @@ public class CsvSaver_SaveTargetsTest {
             }
         };
 
-        RuntimeException e = assertThrows(RuntimeException.class, () -> Csv.saver().save(DF, failing));
+        CsvWriteException e = assertThrows(CsvWriteException.class, () -> Csv.saver().save(DF, failing));
         assertInstanceOf(IOException.class, e.getCause());
     }
 
     @Test
     public void save_ToFile_IOErrorMentionsFile() {
         // a directory can't be opened as a file
-        RuntimeException e = assertThrows(RuntimeException.class, () -> Csv.saver().save(DF, outBase));
+        CsvWriteException e = assertThrows(CsvWriteException.class, () -> Csv.saver().save(DF, outBase));
         assertInstanceOf(IOException.class, e.getCause());
         assertTrue(e.getMessage().contains(outBase.toString()), e.getMessage());
     }

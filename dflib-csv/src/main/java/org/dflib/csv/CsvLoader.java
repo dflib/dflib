@@ -7,6 +7,8 @@ import org.dflib.DataFrame;
 import org.dflib.RowPredicate;
 import org.dflib.ValueMapper;
 import org.dflib.codec.Codec;
+import org.dflib.csv.exceptions.CsvParseException;
+import org.dflib.csv.exceptions.CsvReadException;
 import org.dflib.csv.parser.CsvParser;
 import org.dflib.csv.parser.CsvSchemaFactory;
 import org.dflib.csv.parser.format.CsvColumnFormat;
@@ -30,6 +32,7 @@ import java.util.Random;
 /**
  * A configurable loader of CSV files. Rows shorter than the header are padded with nulls, and rows longer than the
  * header add columns named by position (e.g., "c3").
+ * Parsing failures are reported as {@link CsvParseException} and input I/O failures as {@link CsvReadException}.
  */
 public class CsvLoader {
 

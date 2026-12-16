@@ -2,6 +2,7 @@ package org.dflib.csv;
 
 import org.dflib.ByteSource;
 import org.dflib.RowPredicate;
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.format.CsvFormat;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class CsvLoader_ErrorLocationTest {
 
     private static String loadError(CsvLoader loader, String csv) {
-        return assertThrows(IllegalStateException.class, () -> loader.load(ByteSource.of(csv.getBytes()))).getMessage();
+        return assertThrows(CsvParseException.class, () -> loader.load(ByteSource.of(csv.getBytes()))).getMessage();
     }
 
     @Test
@@ -147,7 +148,7 @@ public class CsvLoader_ErrorLocationTest {
                 x,3
                 """;
 
-        IllegalStateException e = assertThrows(IllegalStateException.class,
+        CsvParseException e = assertThrows(CsvParseException.class,
                 () -> new CsvLoader().intCol("a").load(ByteSource.of(csv.getBytes())));
 
         assertEquals("Can't convert value of column 'a': Unexpected character for a numeric value: 'x' in x (row 3): x,3",

@@ -1,6 +1,7 @@
 package org.dflib.csv.parser;
 
 import org.dflib.DataFrame;
+import org.dflib.csv.exceptions.CsvBufferOverflowException;
 import org.dflib.csv.parser.context.DataCallback;
 import org.dflib.csv.parser.context.ParserContext;
 import org.dflib.csv.parser.format.CsvColumnMapping;
@@ -232,9 +233,11 @@ class CsvScannerTest {
         String hugeValue = "a".repeat(CsvScanner.MAX_BUFFER_SIZE + 1);
         String csv = hugeValue + "\n";
 
-        RuntimeException e = assertThrows(RuntimeException.class, () -> scan(oneColumnFormat(), csv));
+        CsvBufferOverflowException e = assertThrows(CsvBufferOverflowException.class,
+                () -> scan(oneColumnFormat(), csv));
 
-        assertTrue(e.getMessage().contains("too small to read a single value"));
+        assertEquals("CSV record exceeds the scanner buffer limit of " + CsvScanner.MAX_BUFFER_SIZE + " characters",
+                e.getMessage());
     }
 
     @Test

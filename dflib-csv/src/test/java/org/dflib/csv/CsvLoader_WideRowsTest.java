@@ -3,6 +3,7 @@ package org.dflib.csv;
 import org.dflib.ByteSource;
 import org.dflib.DataFrame;
 import org.dflib.RowPredicate;
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.format.CsvFormat;
 import org.dflib.csv.parser.format.Escape;
 import org.dflib.csv.parser.format.LineBreak;
@@ -254,7 +255,7 @@ public class CsvLoader_WideRowsTest {
     @Test
     public void lastRowWithoutLineBreak_UnclosedQuoteInExtra() {
         String csv = "a,b\n1,2\n3,4,\"5";
-        assertThrows(IllegalStateException.class, () -> new CsvLoader().load(src(csv)));
+        assertThrows(CsvParseException.class, () -> new CsvLoader().load(src(csv)));
     }
 
     @Test

@@ -4,6 +4,7 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.QuoteMode;
 import org.dflib.DataFrame;
 import org.dflib.codec.Codec;
+import org.dflib.csv.exceptions.CsvWriteException;
 import org.dflib.csv.parser.format.CsvFormat;
 import org.dflib.csv.parser.format.Quote;
 import org.dflib.csv.printer.CsvPrinter;
@@ -19,6 +20,9 @@ import java.nio.charset.Charset;
 import java.nio.file.Path;
 import java.util.Objects;
 
+/**
+ * Saves DataFrames as CSV. Output I/O failures are reported as {@link CsvWriteException}.
+ */
 public class CsvSaver {
 
     private CsvFormat format;
@@ -145,7 +149,7 @@ public class CsvSaver {
             Codec codec = this.codec != null ? this.codec : Codec.ofUri(file.getName()).orElse(null);
             doSave(df, out, codec);
         } catch (IOException e) {
-            throw new RuntimeException("Error writing CSV to " + file + ": " + e.getMessage(), e);
+            throw new CsvWriteException("Error writing CSV to " + file + ": " + e.getMessage(), e);
         }
     }
 
@@ -165,7 +169,7 @@ public class CsvSaver {
         try (out) {
             doSave(df, out, codec);
         } catch (IOException e) {
-            throw new RuntimeException("Error writing CSV: " + e.getMessage(), e);
+            throw new CsvWriteException("Error writing CSV: " + e.getMessage(), e);
         }
     }
 
@@ -177,7 +181,7 @@ public class CsvSaver {
         try {
             new CsvPrinter(format, printHeader).print(df, out);
         } catch (IOException e) {
-            throw new RuntimeException("Error writing CSV: " + e.getMessage(), e);
+            throw new CsvWriteException("Error writing CSV: " + e.getMessage(), e);
         }
     }
 
@@ -189,7 +193,15 @@ public class CsvSaver {
     }
 
     private void doSave(DataFrame df, OutputStream out, Codec codec) throws IOException {
-        OutputStream compressed = codec != null ? codec.compress(out) : out;
+        OutputStream compressed;
+        try {
+            compressed = codec != null ? codec.compress(out) : out;
+        } catch (RuntimeException e) {
+            if (e.getCause() instanceof IOException cause) {
+                throw new IOException(e.getMessage(), cause);
+            }
+            throw e;
+        }
         try (Writer w = new BufferedWriter(new OutputStreamWriter(compressed, encoding))) {
             new CsvPrinter(format, printHeader).print(df, w);
         }

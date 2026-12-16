@@ -1,5 +1,6 @@
 package org.dflib.csv.parser.format;
 
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.CsvParser;
 import org.dflib.csv.parser.test.DfParserAsserts;
 import org.junit.jupiter.api.Test;
@@ -290,7 +291,7 @@ class DataTypeTest {
                 .column(CsvColumnMapping.column("val").type(CsvColumnType.INTEGER))
                 .build();
 
-        IllegalStateException e = assertThrows(IllegalStateException.class,
+        CsvParseException e = assertThrows(CsvParseException.class,
                 () -> new CsvParser(format).parse(new StringReader(csv)));
         assertTrue(e.getMessage().startsWith("Can't convert value of column 'val'"), e.getMessage());
     }

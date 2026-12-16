@@ -2,6 +2,7 @@ package org.dflib.csv.parser.format;
 
 import org.dflib.DataFrame;
 import org.dflib.csv.Csv;
+import org.dflib.csv.exceptions.CsvParseException;
 import org.dflib.csv.parser.test.DfParserAsserts;
 import org.dflib.junit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
@@ -83,9 +84,9 @@ class QuotedEscapeTest {
 
     @Test
     void danglingEscapeAtEof() {
-        assertThrows(IllegalStateException.class,
+        assertThrows(CsvParseException.class,
                 () -> Csv.loader().format(BACKSLASH).load(new StringReader("id,name\n1,\"abc\\\\")));
-        assertThrows(IllegalStateException.class,
+        assertThrows(CsvParseException.class,
                 () -> Csv.loader().format(BACKSLASH).load(new StringReader("id,name\n1,\"abc\\")));
     }
 
