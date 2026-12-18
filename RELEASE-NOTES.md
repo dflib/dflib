@@ -1,4 +1,4 @@
-## Release 2.0.0-M8
+## Release 2.0.0-RC1
 
 * #290 Printer support for GroupBy
 * #558 UDF support in QL
