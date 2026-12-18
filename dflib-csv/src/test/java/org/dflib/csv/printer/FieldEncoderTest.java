@@ -1,9 +1,9 @@
 package org.dflib.csv.printer;
 
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Escape;
-import org.dflib.csv.parser.format.Quote;
-import org.dflib.csv.parser.format.Trim;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Escape;
+import org.dflib.csv.format.Quote;
+import org.dflib.csv.format.Trim;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;

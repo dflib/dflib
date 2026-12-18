@@ -2,9 +2,9 @@ package org.dflib.csv;
 
 import org.dflib.ByteSource;
 import org.dflib.DataFrame;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Escape;
-import org.dflib.csv.parser.format.LineBreak;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Escape;
+import org.dflib.csv.format.LineBreak;
 import org.dflib.junit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
 

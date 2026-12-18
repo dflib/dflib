@@ -1,9 +1,9 @@
 package org.dflib.csv.parser.mappers;
 
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Escape;
+import org.dflib.csv.format.Quote;
 import org.dflib.csv.parser.context.DataSlice;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Escape;
-import org.dflib.csv.parser.format.Quote;
 
 import java.util.function.Function;
 import java.util.function.IntFunction;

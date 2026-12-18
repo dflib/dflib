@@ -1,8 +1,8 @@
 package org.dflib.csv.parser.test;
 
+import org.dflib.csv.format.CsvFormat;
 import org.dflib.csv.parser.CsvParser;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.CsvParserConfig;
+import org.dflib.csv.parser.CsvParserConfig;
 import org.dflib.junit.DataFrameAsserts;
 
 import java.io.Reader;

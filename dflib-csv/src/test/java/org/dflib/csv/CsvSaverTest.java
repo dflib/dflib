@@ -3,7 +3,7 @@ package org.dflib.csv;
 import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.QuoteMode;
 import org.dflib.DataFrame;
-import org.dflib.csv.parser.format.CsvFormat;
+import org.dflib.csv.format.CsvFormat;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;

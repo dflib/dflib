@@ -1,13 +1,11 @@
 package org.dflib.csv.parser;
 
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.LineBreak;
+import org.dflib.csv.format.Quote;
 import org.dflib.csv.parser.context.DataSlice;
 import org.dflib.csv.parser.context.ParserContext;
 import org.dflib.csv.parser.context.RuleContext;
-import org.dflib.csv.parser.format.CsvColumnMapping;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.CsvParserConfig;
-import org.dflib.csv.parser.format.LineBreak;
-import org.dflib.csv.parser.format.Quote;
 import org.dflib.csv.parser.rules.ParserRule;
 import org.dflib.csv.parser.rules.RuleBuilder;
 

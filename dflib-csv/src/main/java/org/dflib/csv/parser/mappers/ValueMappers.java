@@ -6,8 +6,8 @@ import org.dflib.FloatValueMapper;
 import org.dflib.IntValueMapper;
 import org.dflib.LongValueMapper;
 import org.dflib.ValueMapper;
+import org.dflib.csv.parser.CsvColumnMapping;
 import org.dflib.csv.parser.context.DataSlice;
-import org.dflib.csv.parser.format.CsvColumnMapping;
 
 import java.util.function.Function;
 

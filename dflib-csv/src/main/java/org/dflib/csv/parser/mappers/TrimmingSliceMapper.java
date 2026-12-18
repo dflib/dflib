@@ -1,7 +1,7 @@
 package org.dflib.csv.parser.mappers;
 
+import org.dflib.csv.format.Trim;
 import org.dflib.csv.parser.context.DataSlice;
-import org.dflib.csv.parser.format.Trim;
 
 import java.util.function.Function;
 

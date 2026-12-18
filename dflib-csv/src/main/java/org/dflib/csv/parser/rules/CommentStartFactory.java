@@ -1,9 +1,9 @@
 package org.dflib.csv.parser.rules;
 
+import org.dflib.csv.format.CsvFormat;
 import org.dflib.csv.parser.ParserState;
 import org.dflib.csv.parser.context.DataSlice;
 import org.dflib.csv.parser.context.RuleContext;
-import org.dflib.csv.parser.format.CsvFormat;
 
 class CommentStartFactory implements RuleFactory {
 

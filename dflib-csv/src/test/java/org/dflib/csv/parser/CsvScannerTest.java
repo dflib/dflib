@@ -1,14 +1,12 @@
 package org.dflib.csv.parser;
 
 import org.dflib.DataFrame;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Escape;
+import org.dflib.csv.format.LineBreak;
+import org.dflib.csv.format.Quote;
 import org.dflib.csv.parser.context.DataCallback;
 import org.dflib.csv.parser.context.ParserContext;
-import org.dflib.csv.parser.format.CsvColumnMapping;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.CsvParserConfig;
-import org.dflib.csv.parser.format.Escape;
-import org.dflib.csv.parser.format.LineBreak;
-import org.dflib.csv.parser.format.Quote;
 import org.dflib.junit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
 

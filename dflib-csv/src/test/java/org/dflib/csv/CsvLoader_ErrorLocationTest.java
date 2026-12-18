@@ -2,7 +2,7 @@ package org.dflib.csv;
 
 import org.dflib.ByteSource;
 import org.dflib.RowPredicate;
-import org.dflib.csv.parser.format.CsvFormat;
+import org.dflib.csv.format.CsvFormat;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;

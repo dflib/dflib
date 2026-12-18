@@ -4,8 +4,8 @@ import org.apache.commons.csv.CSVFormat;
 import org.apache.commons.csv.QuoteMode;
 import org.dflib.DataFrame;
 import org.dflib.codec.Codec;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Quote;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Quote;
 import org.dflib.csv.printer.CsvPrinter;
 
 import java.io.BufferedWriter;

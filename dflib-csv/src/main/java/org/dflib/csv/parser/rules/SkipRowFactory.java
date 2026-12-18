@@ -1,10 +1,10 @@
 package org.dflib.csv.parser.rules;
 
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Escape;
+import org.dflib.csv.format.LineBreak;
 import org.dflib.csv.parser.context.DataSlice;
 import org.dflib.csv.parser.context.RuleContext;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Escape;
-import org.dflib.csv.parser.format.LineBreak;
 
 /**
  * Skips a row, taking into account the line breaks in the quoted values. Used for the offset rows.

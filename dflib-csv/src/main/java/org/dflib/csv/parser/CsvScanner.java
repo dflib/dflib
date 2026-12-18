@@ -1,8 +1,8 @@
 package org.dflib.csv.parser;
 
+import org.dflib.csv.format.LineBreak;
 import org.dflib.csv.parser.context.DataSlice;
 import org.dflib.csv.parser.context.ParserContext;
-import org.dflib.csv.parser.format.LineBreak;
 import org.dflib.csv.parser.rules.ParserRule;
 
 import java.io.IOException;

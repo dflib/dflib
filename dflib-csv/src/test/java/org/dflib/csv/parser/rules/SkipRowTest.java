@@ -1,11 +1,11 @@
 package org.dflib.csv.parser.rules;
 
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Escape;
+import org.dflib.csv.format.LineBreak;
+import org.dflib.csv.format.Quote;
 import org.dflib.csv.parser.context.DataSlice;
 import org.dflib.csv.parser.context.ParserContext;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Escape;
-import org.dflib.csv.parser.format.LineBreak;
-import org.dflib.csv.parser.format.Quote;
 import org.junit.jupiter.api.Test;
 
 import static org.dflib.csv.parser.test.ContextUtil.newContext;

@@ -1,7 +1,7 @@
 package org.dflib.csv.parser.rules;
 
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Escape;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Escape;
 
 final class RuleFactorySupport {
 

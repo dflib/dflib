@@ -3,11 +3,8 @@ package org.dflib.csv.parser;
 import org.dflib.ByteSource;
 import org.dflib.DataFrame;
 import org.dflib.codec.Codec;
-import org.dflib.csv.parser.format.CsvColumnMapping;
-import org.dflib.csv.parser.format.CsvParserConfig;
 import org.dflib.csv.parser.context.DataSlice;
 import org.dflib.csv.parser.context.ParserContext;
-import org.dflib.csv.parser.format.CsvColumnsBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

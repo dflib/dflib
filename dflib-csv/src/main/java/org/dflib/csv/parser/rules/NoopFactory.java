@@ -1,6 +1,6 @@
 package org.dflib.csv.parser.rules;
 
-import org.dflib.csv.parser.format.CsvFormat;
+import org.dflib.csv.format.CsvFormat;
 
 class NoopFactory implements RuleFactory {
 

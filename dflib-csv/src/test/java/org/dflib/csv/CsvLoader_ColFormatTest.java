@@ -1,9 +1,9 @@
 package org.dflib.csv;
 
 import org.dflib.DataFrame;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Quote;
-import org.dflib.csv.parser.format.Trim;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Quote;
+import org.dflib.csv.format.Trim;
 import org.dflib.junit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
 

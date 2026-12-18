@@ -7,13 +7,13 @@ import org.dflib.DataFrame;
 import org.dflib.RowPredicate;
 import org.dflib.ValueMapper;
 import org.dflib.codec.Codec;
+import org.dflib.csv.format.CsvColumnFormat;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.parser.CsvColumnMapping;
+import org.dflib.csv.parser.CsvColumnType;
 import org.dflib.csv.parser.CsvParser;
+import org.dflib.csv.parser.CsvParserConfig;
 import org.dflib.csv.parser.CsvSchemaFactory;
-import org.dflib.csv.parser.format.CsvColumnFormat;
-import org.dflib.csv.parser.format.CsvColumnMapping;
-import org.dflib.csv.parser.format.CsvColumnType;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.CsvParserConfig;
 import org.dflib.sample.Sampler;
 
 import java.io.File;

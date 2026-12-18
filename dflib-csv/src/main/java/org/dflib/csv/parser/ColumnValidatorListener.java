@@ -1,9 +1,6 @@
 package org.dflib.csv.parser;
 
 import org.dflib.csv.parser.context.DataSlice;
-import org.dflib.csv.parser.format.CsvColumnMapping;
-import org.dflib.csv.parser.format.CsvColumnsBuilder;
-import org.dflib.csv.parser.format.CsvParserConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

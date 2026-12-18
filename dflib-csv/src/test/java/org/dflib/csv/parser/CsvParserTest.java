@@ -1,10 +1,7 @@
 package org.dflib.csv.parser;
 
 import org.dflib.DataFrame;
-import org.dflib.csv.parser.format.CsvColumnMapping;
-import org.dflib.csv.parser.format.CsvColumnType;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.CsvParserConfig;
+import org.dflib.csv.format.CsvFormat;
 import org.dflib.junit.DataFrameAsserts;
 import org.junit.jupiter.api.Test;
 

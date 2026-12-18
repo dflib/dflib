@@ -2,8 +2,8 @@ package org.dflib.csv.printer;
 
 import org.dflib.DataFrame;
 import org.dflib.Index;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Quote;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Quote;
 import org.dflib.row.RowProxy;
 
 import java.io.IOException;

@@ -25,6 +25,7 @@
 * #670 CSV loader: slow first load due to a deoptimization in the scanner loop
 * #673 TabularPrinter: columns misaligned after column truncation 
 * #674 GroupBy.head, tail and sort drop a cols(..) selection made before them
+* #675 CSV: move CsvFormat and related classes to org.dflib.csv.format
 
 ## Release 2.0.0-M7
 

@@ -2,11 +2,11 @@ package org.dflib.csv.parser.mappers;
 
 import org.dflib.Extractor;
 import org.dflib.ValueMapper;
+import org.dflib.csv.format.CsvFormat;
+import org.dflib.csv.format.Trim;
+import org.dflib.csv.parser.CsvColumnMapping;
 import org.dflib.csv.parser.CsvSchema;
 import org.dflib.csv.parser.context.DataSlice;
-import org.dflib.csv.parser.format.CsvColumnMapping;
-import org.dflib.csv.parser.format.CsvFormat;
-import org.dflib.csv.parser.format.Trim;
 
 import java.util.List;
 import java.util.Objects;

@@ -8,7 +8,6 @@ import org.dflib.Series;
 import org.dflib.builder.IntAccum;
 import org.dflib.builder.ValueAccum;
 import org.dflib.csv.parser.context.DataSlice;
-import org.dflib.csv.parser.format.CsvParserConfig;
 import org.dflib.row.ValueHolderRowProxy;
 import org.dflib.sample.Sampler;
 
