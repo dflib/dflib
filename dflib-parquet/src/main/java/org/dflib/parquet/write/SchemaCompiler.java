@@ -4,7 +4,6 @@ import dev.hardwood.metadata.LogicalType;
 import dev.hardwood.metadata.PhysicalType;
 import dev.hardwood.metadata.RepetitionType;
 import dev.hardwood.schema.FileSchema;
-import org.dflib.parquet.TimeUnit;
 
 /**
  * Compiles a DFLib DataFrame schema into a Hardwood {@link FileSchema}.
@@ -14,7 +13,6 @@ import org.dflib.parquet.TimeUnit;
 public class SchemaCompiler {
 
     private static final String DEFAULT_NAME = "DataFrame";
-    private static final int UUID_BYTES = 16;
 
     private final WriteConfiguration writeConfiguration;
 
@@ -37,7 +35,7 @@ public class SchemaCompiler {
         String name = column.getColumnName();
 
         if (column.isEnum()) {
-            builder.addColumn(name, PhysicalType.BYTE_ARRAY, RepetitionType.OPTIONAL, new LogicalType.EnumType());
+            builder.primitive(name, LogicalType.enumType(), RepetitionType.OPTIONAL);
             return;
         }
 
@@ -47,51 +45,38 @@ public class SchemaCompiler {
 
         switch (column.getInferredTypeName()) {
 
-            case "int" -> builder.addColumn(name, PhysicalType.INT32, required);
-            case "java.lang.Integer" -> builder.addColumn(name, PhysicalType.INT32, optional);
+            case "int" -> builder.primitive(name, PhysicalType.INT32, required);
+            case "java.lang.Integer" -> builder.primitive(name, PhysicalType.INT32, optional);
 
-            case "long" -> builder.addColumn(name, PhysicalType.INT64, required);
-            case "java.lang.Long" -> builder.addColumn(name, PhysicalType.INT64, optional);
+            case "long" -> builder.primitive(name, PhysicalType.INT64, required);
+            case "java.lang.Long" -> builder.primitive(name, PhysicalType.INT64, optional);
 
-            case "java.lang.Byte" ->
-                    builder.addColumn(name, PhysicalType.INT32, optional, new LogicalType.IntType(8, true));
-            case "java.lang.Short" ->
-                    builder.addColumn(name, PhysicalType.INT32, optional, new LogicalType.IntType(16, true));
+            case "java.lang.Byte" -> builder.primitive(name, LogicalType.intType(8, true), optional);
+            case "java.lang.Short" -> builder.primitive(name, LogicalType.intType(16, true), optional);
 
-            case "java.lang.Float" -> builder.addColumn(name, PhysicalType.FLOAT, optional);
+            case "java.lang.Float" -> builder.primitive(name, PhysicalType.FLOAT, optional);
 
-            case "double" -> builder.addColumn(name, PhysicalType.DOUBLE, required);
-            case "java.lang.Double" -> builder.addColumn(name, PhysicalType.DOUBLE, optional);
+            case "double" -> builder.primitive(name, PhysicalType.DOUBLE, required);
+            case "java.lang.Double" -> builder.primitive(name, PhysicalType.DOUBLE, optional);
 
-            case "boolean" -> builder.addColumn(name, PhysicalType.BOOLEAN, required);
-            case "java.lang.Boolean" -> builder.addColumn(name, PhysicalType.BOOLEAN, optional);
+            case "boolean" -> builder.primitive(name, PhysicalType.BOOLEAN, required);
+            case "java.lang.Boolean" -> builder.primitive(name, PhysicalType.BOOLEAN, optional);
 
-            case "java.lang.String" ->
-                    builder.addColumn(name, PhysicalType.BYTE_ARRAY, optional, new LogicalType.StringType());
+            case "java.lang.String" -> builder.primitive(name, LogicalType.string(), optional);
 
-            case "java.util.UUID" -> builder.addColumn(
-                    name, PhysicalType.FIXED_LEN_BYTE_ARRAY, optional, UUID_BYTES, new LogicalType.UuidType());
+            case "java.util.UUID" -> builder.primitive(name, LogicalType.uuid(), optional);
 
-            case "java.time.LocalDate" ->
-                    builder.addColumn(name, PhysicalType.INT32, optional, new LogicalType.DateType());
+            case "java.time.LocalDate" -> builder.primitive(name, LogicalType.date(), optional);
 
-            case "java.time.LocalTime" -> localTime(builder, name);
-            case "java.time.LocalDateTime" -> builder.addColumn(name, PhysicalType.INT64, optional,
-                    new LogicalType.TimestampType(false, timeUnit()));
-            case "java.time.Instant" -> builder.addColumn(name, PhysicalType.INT64, optional,
-                    new LogicalType.TimestampType(true, timeUnit()));
+            case "java.time.LocalTime" -> builder.primitive(name, LogicalType.time(false, timeUnit()), optional);
+            case "java.time.LocalDateTime" -> builder.primitive(name, LogicalType.timestamp(false, timeUnit()), optional);
+            case "java.time.Instant" -> builder.primitive(name, LogicalType.timestamp(true, timeUnit()), optional);
 
             case "java.math.BigDecimal" -> decimal(builder, name);
 
             default -> throw new IllegalArgumentException(
                     column.getInferredTypeName() + " not supported in Parquet");
         }
-    }
-
-    private void localTime(FileSchema.Builder builder, String name) {
-        TimeUnit unit = writeConfiguration.timeUnit();
-        PhysicalType type = unit == TimeUnit.MILLIS ? PhysicalType.INT32 : PhysicalType.INT64;
-        builder.addColumn(name, type, RepetitionType.OPTIONAL, new LogicalType.TimeType(false, timeUnit()));
     }
 
     private void decimal(FileSchema.Builder builder, String name) {
@@ -102,13 +87,12 @@ public class SchemaCompiler {
                     "If BigDecimal is used, a decimal configuration must be provided in the setup of ParquetSaver");
         }
 
-        LogicalType decimal = new LogicalType.DecimalType(config.precision(), config.scale());
-
         PhysicalType type = config.precision() <= 9
                 ? PhysicalType.INT32
                 : config.precision() <= 18 ? PhysicalType.INT64 : PhysicalType.BYTE_ARRAY;
 
-        builder.addColumn(name, type, RepetitionType.OPTIONAL, decimal);
+        builder.primitive(name, LogicalType.decimal(config.precision(), config.scale()), RepetitionType.OPTIONAL,
+                b -> b.physicalType(type));
     }
 
     private LogicalType.TimeUnit timeUnit() {

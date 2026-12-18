@@ -3,6 +3,7 @@ package org.dflib.parquet.read;
 import dev.hardwood.Validity;
 import dev.hardwood.metadata.LogicalType;
 import dev.hardwood.metadata.PhysicalType;
+import dev.hardwood.reader.BinaryValues;
 import dev.hardwood.reader.ColumnReader;
 import dev.hardwood.schema.SchemaNode;
 
@@ -234,19 +235,17 @@ public interface BatchConverter {
     private static BatchConverter bytes(boolean dictionary, FromBytes f) {
         FromBytes decoder = dictionary ? bytesDictionary(f) : f;
         return (r, t, o, n) -> {
-            byte[] buffer = r.getBinaryValues();
-            int[] starts = r.getBinaryStarts();
-            int[] ends = r.getBinaryEnds();
+            BinaryValues values = r.getBinaryValues();
             Validity validity = r.getLeafValidity();
             if (validity.hasNulls()) {
                 for (int i = 0; i < n; i++) {
                     t[o + i] = validity.isNull(i)
                             ? null
-                            : decoder.get(buffer, starts[i], ends[i] - starts[i]);
+                            : decoder.get(values.buffer(i), values.start(i), values.length(i));
                 }
             } else {
                 for (int i = 0; i < n; i++) {
-                    t[o + i] = decoder.get(buffer, starts[i], ends[i] - starts[i]);
+                    t[o + i] = decoder.get(values.buffer(i), values.start(i), values.length(i));
                 }
             }
         };

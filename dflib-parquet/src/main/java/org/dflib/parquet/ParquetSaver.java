@@ -3,6 +3,7 @@ package org.dflib.parquet;
 import dev.hardwood.OutputFile;
 import dev.hardwood.schema.FileSchema;
 import dev.hardwood.writer.ColumnWriter;
+import dev.hardwood.writer.Compression;
 import dev.hardwood.writer.ParquetFileWriter;
 import dev.hardwood.writer.PrecisionLossPolicy;
 import dev.hardwood.writer.WriterConfig;
@@ -124,7 +125,7 @@ public class ParquetSaver {
 
     private WriterConfig writerConfig() {
         return WriterConfig.builder()
-                .codec(compressionCodecName())
+                .compression(compression())
 
                 // DFLib truncates times and timestamps that are finer than the column's unit, rather than failing on
                 // them. Decimals are separately validated and rescaled before they reach Hardwood, so this policy
@@ -158,16 +159,16 @@ public class ParquetSaver {
         return new DataFrameSchema(result);
     }
 
-    private dev.hardwood.metadata.CompressionCodec compressionCodecName() {
+    private Compression compression() {
         if (compressionCodec == null) {
-            return dev.hardwood.metadata.CompressionCodec.UNCOMPRESSED;
+            return Compression.uncompressed();
         }
 
         return switch (compressionCodec) {
-            case GZIP -> dev.hardwood.metadata.CompressionCodec.GZIP;
-            case ZSTD -> dev.hardwood.metadata.CompressionCodec.ZSTD;
-            case SNAPPY -> dev.hardwood.metadata.CompressionCodec.SNAPPY;
-            case LZ4_RAW -> dev.hardwood.metadata.CompressionCodec.LZ4_RAW;
+            case GZIP -> Compression.gzip();
+            case ZSTD -> Compression.zstd();
+            case SNAPPY -> Compression.snappy();
+            case LZ4_RAW -> Compression.lz4Raw();
         };
     }
 }
