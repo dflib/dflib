@@ -71,8 +71,8 @@
         <json.smart.version>2.6.1</json.smart.version>
 
         <jjava.version>1.0-a8</jjava.version>
-        <mysql.version>9.6.0</mysql.version>
-        <postgresql.version>42.7.14</postgresql.version>
+        <mysql.version>26.10.0</mysql.version>
+        <postgresql.version>42.7.15</postgresql.version>
         <antlr4.version>4.13.2</antlr4.version>
 
         <central.publishing.maven.plugin.version>0.12.0</central.publishing.maven.plugin.version>

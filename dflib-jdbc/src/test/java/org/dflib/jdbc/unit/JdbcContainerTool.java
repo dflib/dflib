@@ -17,7 +17,7 @@ public class JdbcContainerTool {
 
         // MySQL is special ... We need a "root" user to set up schema, and that requires an explicit container object
         if (dbType.equals("mysql")) {
-            JdbcDatabaseContainer container = new MySQLContainer("mysql:8.0.20").withPassword(MYSQL_PASSWORD);
+            JdbcDatabaseContainer container = new MySQLContainer("mysql:8.4").withPassword(MYSQL_PASSWORD);
 
             // we are working in a GLOBAL scope, so just start the DB as early as we can, and don't worry about
             // shutdown...
