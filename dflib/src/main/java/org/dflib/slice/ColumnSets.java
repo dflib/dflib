@@ -2,13 +2,55 @@ package org.dflib.slice;
 
 import org.dflib.DataFrame;
 import org.dflib.Exp;
+import org.dflib.Index;
 import org.dflib.Series;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.function.IntFunction;
 
 class ColumnSets {
+
+    /**
+     * Appends columns to the source, naming them with the namer. Throws if a name is null, repeated, or matches
+     * an existing column.
+     */
+    static DataFrame appendNamed(DataFrame source, Series<?>[] columns, IntFunction<String> namer) {
+        Objects.requireNonNull(namer, "Null 'namer'");
+
+        int w = columns.length;
+        if (w == 0) {
+            return source;
+        }
+
+        Index index = source.getColumnsIndex();
+        Set<String> seen = new HashSet<>((int) Math.ceil(w / 0.75));
+        String[] labels = new String[w];
+
+        for (int i = 0; i < w; i++) {
+            String name = namer.apply(i);
+
+            if (name == null) {
+                throw new IllegalArgumentException("Null name for expansion column at position " + i);
+            }
+
+            if (index.contains(name)) {
+                throw new IllegalArgumentException("Expansion column name '" + name + "' matches an existing column");
+            }
+
+            if (!seen.add(name)) {
+                throw new IllegalArgumentException("Duplicate expansion column name '" + name + "'");
+            }
+
+            labels[i] = name;
+        }
+
+        return ColumnSetMerger.merge(source, labels, columns);
+    }
 
     static Series<?>[] mapIterables(DataFrame source, Exp<? extends Iterable<?>> mapper) {
         Series<? extends Iterable<?>> ranges = mapper.eval(source);

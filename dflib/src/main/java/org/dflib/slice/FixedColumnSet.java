@@ -28,6 +28,7 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.function.Function;
+import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.function.UnaryOperator;
@@ -112,8 +113,18 @@ public class FixedColumnSet implements ColumnSet {
     }
 
     @Override
+    public ColumnSet expand(IntFunction<String> namer, Exp<? extends Iterable<?>> splitExp) {
+        return withSource(ColumnSets.appendNamed(source, ColumnSets.mapIterables(source, splitExp), namer));
+    }
+
+    @Override
     public ColumnSet expandArray(Exp<? extends Object[]> splitExp) {
         return doExpand(ColumnSets.mapArrays(source, splitExp));
+    }
+
+    @Override
+    public ColumnSet expandArray(IntFunction<String> namer, Exp<? extends Object[]> splitExp) {
+        return withSource(ColumnSets.appendNamed(source, ColumnSets.mapArrays(source, splitExp), namer));
     }
 
     @Override
@@ -697,11 +708,11 @@ public class FixedColumnSet implements ColumnSet {
     }
 
     private ColumnSet doExpand(Series[] expansionColumns) {
-        return new FixedColumnSet(
-                source.cols().merge(expansionColumns),
-                csIndexResolver,
-                colCompactor
-        );
+        return withSource(source.cols().merge(expansionColumns));
+    }
+
+    private ColumnSet withSource(DataFrame expanded) {
+        return new FixedColumnSet(expanded, csIndexResolver, colCompactor);
     }
 
     // should only be called by terminal methods, as we need to defer until all expansions and other operations
