@@ -30,6 +30,7 @@
 * #677 Upgrade to Jackson 2.23.1
 * #678 Upgrade Parquet compression libraries
 * #679 Upgrade POI, commons-lang3, mustache.java
+* #680 Upgrade to json-path 3.0.0
 
 ## Release 2.0.0-M7
 
