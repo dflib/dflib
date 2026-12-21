@@ -27,6 +27,7 @@
 * #674 GroupBy.head, tail and sort drop a cols(..) selection made before them
 * #675 CSV: move CsvFormat and related classes to org.dflib.csv.format
 * #676 Upgrade to Hardwood 1.1.0.CR2
+* #677 Upgrade to Jackson 2.23.1
 
 ## Release 2.0.0-M7
 
