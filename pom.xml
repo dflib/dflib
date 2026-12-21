@@ -65,8 +65,8 @@
         <parquet.version>1.18.2</parquet.version>
         <hardwood.version>1.1.0.CR2</hardwood.version>
         <snappy.version>1.1.10.12</snappy.version>
-        <zstd.version>1.5.7-26</zstd.version>
-        <lz4.version>1.11.4</lz4.version>
+        <zstd.version>1.6.0-2</zstd.version>
+        <lz4.version>1.16.0</lz4.version>
         <hadoop.version>3.4.3</hadoop.version>
         <json.smart.version>2.6.1</json.smart.version>
 
