@@ -13,6 +13,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class SamplerTest {
 
+    // SecureRandom is many times slower than Random, and sampling doesn't need a cryptographic source
+    @Test
+    public void defaultRandom_NotSecure() {
+        assertFalse(Sampler.getDefaultRandom() instanceof SecureRandom);
+    }
+
     @Test
     public void sampleIndex_SizeTooLarge() {
         assertThrows(IllegalArgumentException.class, () -> Sampler.sampleIndex(6, 5, new Random(5)));
