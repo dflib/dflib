@@ -3,17 +3,16 @@ package org.dflib.sample;
 import org.dflib.IntSeries;
 import org.dflib.Series;
 
-import java.security.SecureRandom;
 import java.util.Random;
 
 /**
- * An object that provides random sampling facilities to DFLib. By default, uses {@link SecureRandom} that may create
- * contention in multi-threaded environments. If this becomes a problem, use the variants of Sampler methods that take
- * a custom Random.
+ * An object that provides random sampling facilities to DFLib. By default, uses a shared {@link Random}, that may create
+ * contention in multi-threaded environments. If this becomes a problem, or if you need a cryptographically strong
+ * source of randomness, use the variants of Sampler methods that take a custom Random.
  */
 public class Sampler {
 
-    private static final Random defaultRandom = new SecureRandom();
+    private static final Random defaultRandom = new Random();
 
     public static Random getDefaultRandom() {
         return defaultRandom;

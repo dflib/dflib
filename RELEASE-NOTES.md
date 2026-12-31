@@ -31,6 +31,7 @@
 * #678 Upgrade Parquet compression libraries
 * #679 Upgrade POI, commons-lang3, mustache.java
 * #680 Upgrade to json-path 3.0.0
+* #669 Row sampling is faster: the default random generator is no longer SecureRandom
 
 ## Release 2.0.0-M7
 
